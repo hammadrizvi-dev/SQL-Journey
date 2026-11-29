@@ -16,7 +16,7 @@
 
 ```text
 SQL-Journey/
-├── .github/workflows/sql-ci.yml   # Automated SQL verification (100 queries) on every push
+├── .github/workflows/sql-ci.yml   # Automated SQL verification (116 queries) on every push
 ├── 01-basics-and-joins/
 │   ├── sqlite/                    # 18 queries (01_schema, 02_questions, 03_solutions)
 │   ├── mysql/                     # MySQL 8+ compatible schema & solutions
@@ -33,10 +33,16 @@ SQL-Journey/
 │   ├── sqlite/                    # Batch 1: 12 Interview patterns (Relational Division, Multi-CTE, Non-Equi Join)
 │   ├── batch2-analytics/          # Batch 2: 15 SaaS Analytics & Interview Traps (Cohort Pivot, Consecutive Months)
 │   └── batch3-capstone/           # Batch 3: 15 Capstone Queries (Median, Burn Rate, Salary Spread, Audit)
+├── 05-ecommerce-case-study/
+│   ├── 01_schema_and_seed.sql     # E-Commerce schema, constraints, indexes, views & ACID transaction demo
+│   ├── 02_questions.sql           # 16 end-to-end E-Commerce business & ops questions
+│   ├── 03_solutions.sql           # 16 verified SQLite solutions (P&L, RFM, Market Basket, Pareto, Cohorts)
+│   └── NOTES.md                   # Hinglish notes (Constraints, Indexes, Views, Transactions)
+├── SQL_FINAL_RECAP.md             # Master Hinglish recap across all 5 modules & 8 interview traps
 └── README.md
 ```
 
-## 📈 Roadmap (100 / 100 Verified Queries Milestone 🎯)
+## 📈 Roadmap (116 / 116 Verified Queries Complete ✅)
 
 | Module | Topics | Status |
 |---|---|---|
@@ -47,7 +53,7 @@ SQL-Journey/
 | **04 (Batch 1)** | Interview SQL Patterns — Relational Division, `PERCENT_RANK`, Non-Equi Joins, Multi-CTE (12 queries) | ✅ Done |
 | **04 (Batch 2)** | SaaS Analytics & Traps — Cohort Retention Pivot, Consecutive Months, `NOT EXISTS` (15 queries) | ✅ Done |
 | **04 (Batch 3)** | Capstone Interview Patterns — Median Salary, Burn Rate, Workload Tiers, Audit (15 queries) | ✅ Done |
-| **05** | End-to-End Business Analytics Case Study (Week 2) | ⏳ Upcoming |
+| **05** | End-to-End E-Commerce Case Study — P&L, RFM, Market Basket, Views, Indexes, Transactions (16 queries) | ✅ Done |
 
 ## ⚙️ Run Locally (Zero Setup with SQLite)
 

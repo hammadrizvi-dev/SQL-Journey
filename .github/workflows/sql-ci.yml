@@ -16,7 +16,7 @@ jobs:
       - name: Install SQLite3
         run: sudo apt-get update && sudo apt-get install -y sqlite3
 
-      - name: Run Modules 01–04 SQLite schema and solutions (100 verified queries)
+      - name: Run Modules 01–05 SQLite schemas and solutions (116 verified queries)
         run: |
           sqlite3 -bail test.db < 01-basics-and-joins/sqlite/01_schema_and_seed.sql
           sqlite3 -bail test.db < 01-basics-and-joins/sqlite/03_solutions.sql > /dev/null
@@ -28,5 +28,7 @@ jobs:
           sqlite3 -bail analytics.db < 02-ctes-and-subqueries/business-analytics/sqlite/03_solutions.sql > /dev/null
           sqlite3 -bail analytics.db < 03-window-functions/part2-timeseries/02_solutions.sql > /dev/null
           sqlite3 -bail analytics.db < 04-interview-sql-50/batch2-analytics/02_solutions.sql > /dev/null
-          rm -f test.db analytics.db
-          echo "All SQLite queries (Modules 01–04 - 100 verified queries) passed with zero errors!"
+          sqlite3 -bail ecommerce.db < 05-ecommerce-case-study/01_schema_and_seed.sql
+          sqlite3 -bail ecommerce.db < 05-ecommerce-case-study/03_solutions.sql > /dev/null
+          rm -f test.db analytics.db ecommerce.db
+          echo "All SQLite queries (Modules 01–05 - 116 verified queries) passed with zero errors!"

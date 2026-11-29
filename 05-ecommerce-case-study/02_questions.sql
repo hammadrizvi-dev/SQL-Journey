@@ -1,0 +1,19 @@
+-- Module 05: End-to-End E-Commerce Sales Case Study — 16 Business & Engineering Questions
+-- Database: 05-ecommerce-case-study/01_schema_and_seed.sql (ecommerce.db)
+
+-- 1. Executive KPI Snapshot: Total orders, delivered/shipped orders, gross merchandise value (GMV), net item revenue, avg net order value (AOV), and cancellation/return rate (%).
+-- 2. Monthly Revenue Trend: Monthly net revenue (Delivered + Shipped), MoM growth %, and cumulative running revenue using LAG() and SUM() OVER.
+-- 3. 3-Month Rolling Moving Average of Monthly Net Revenue using ROWS BETWEEN 2 PRECEDING AND CURRENT ROW.
+-- 4. Category P&L Breakdown: Revenue (net after order discount), total COGS, gross profit, and gross margin % per product category (valid orders only).
+-- 5. Top-2 Best-Selling Products per Category by Net Revenue using DENSE_RANK() OVER (PARTITION BY category).
+-- 6. Customer Tier Performance: Free vs Plus vs VIP — total customers, active buyers, delivered/shipped orders, net spend, and avg spend per active buyer.
+-- 7. RFM-Style Customer Profile: Recency (days since last valid order relative to '2026-05-31'), Frequency (valid orders), Monetary (net spend), and value segment.
+-- 8. Repeat vs One-Time Buyer Breakdown: How many active buyers placed 2+ valid orders vs 1 order, and what % of total net revenue comes from repeat buyers?
+-- 9. Market Basket Co-Purchase Affinity: Which product pairs are most frequently purchased together in the same valid order (non-equi self-join)?
+-- 10. Discount Impact Analysis: Full-price orders (discount_pct = 0) vs Discounted orders (discount_pct > 0) — total orders, valid AOV, and return/cancel rate %.
+-- 11. Operational Red Flags (High Return/Cancel Products): Products with >= 2 order appearances ranked by return/cancellation rate %.
+-- 12. Dormant Customers & Unsold Inventory: Identify (a) customers with zero valid orders (NOT EXISTS) and (b) products never appearing in any valid order.
+-- 13. Product Rating vs Revenue Audit: Combine ecom_reviews and valid sales to surface units sold, net revenue, review count, and avg star rating per product.
+-- 14. City-Level Revenue Pareto (80/20): Rank cities by net revenue and compute cumulative revenue share %.
+-- 15. View & Margin Verification: Query vw_product_margin joined with realized net sales to compare list margin % vs realized discount-adjusted margin %.
+-- 16. Customer Cohort Retention Matrix: Group customers by signup_month and count distinct active buyers in Month 0, Month 1, Month 2, and Month 3+.
