@@ -16,9 +16,9 @@
 
 ```text
 SQL-Journey/
-├── .github/workflows/sql-ci.yml   # Automated SQL verification (70 queries) on every push
+├── .github/workflows/sql-ci.yml   # Automated SQL verification (100 queries) on every push
 ├── 01-basics-and-joins/
-│   ├── sqlite/                    # Runnable anywhere with sqlite3 (01_schema, 02_questions, 03_solutions)
+│   ├── sqlite/                    # 18 queries (01_schema, 02_questions, 03_solutions)
 │   ├── mysql/                     # MySQL 8+ compatible schema & solutions
 │   └── NOTES.md                   # Quick revision notes
 ├── 02-ctes-and-subqueries/
@@ -30,11 +30,13 @@ SQL-Journey/
 │   ├── part2-timeseries/          # 10 LAG, LEAD, Running Totals, Moving Averages & Pareto queries
 │   └── NOTES.md                   # Quick revision notes (ROW_NUMBER vs RANK vs DENSE_RANK)
 ├── 04-interview-sql-50/
-│   └── sqlite/                    # Batch 1: 12 Interview patterns (Relational Division, Multi-CTE, Non-Equi Join)
+│   ├── sqlite/                    # Batch 1: 12 Interview patterns (Relational Division, Multi-CTE, Non-Equi Join)
+│   ├── batch2-analytics/          # Batch 2: 15 SaaS Analytics & Interview Traps (Cohort Pivot, Consecutive Months)
+│   └── batch3-capstone/           # Batch 3: 15 Capstone Queries (Median, Burn Rate, Salary Spread, Audit)
 └── README.md
 ```
 
-## 📈 Roadmap (70 / 100+ Verified Queries)
+## 📈 Roadmap (100 / 100 Verified Queries Milestone 🎯)
 
 | Module | Topics | Status |
 |---|---|---|
@@ -43,8 +45,9 @@ SQL-Journey/
 | **03 (Part 1)** | Window Functions — `ROW_NUMBER`, `RANK`, `DENSE_RANK`, `NTILE`, `PARTITION BY` (10 queries) | ✅ Done |
 | **03 (Part 2)** | Time-Series Window Functions — `LAG`, `LEAD`, Running Totals, 3M Moving Avg, Pareto (10 queries) | ✅ Done |
 | **04 (Batch 1)** | Interview SQL Patterns — Relational Division, `PERCENT_RANK`, Non-Equi Joins, Multi-CTE (12 queries) | ✅ Done |
-| **04 (Batch 2+)** | Remaining LeetCode / Interview Top 50 SQL Problems | 🔄 Next |
-| **05** | End-to-End Business Analytics Case Study (Sales / E-commerce) | ⏳ Upcoming |
+| **04 (Batch 2)** | SaaS Analytics & Traps — Cohort Retention Pivot, Consecutive Months, `NOT EXISTS` (15 queries) | ✅ Done |
+| **04 (Batch 3)** | Capstone Interview Patterns — Median Salary, Burn Rate, Workload Tiers, Audit (15 queries) | ✅ Done |
+| **05** | End-to-End Business Analytics Case Study (Week 2) | ⏳ Upcoming |
 
 ## ⚙️ Run Locally (Zero Setup with SQLite)
 
@@ -52,7 +55,7 @@ SQL-Journey/
 git clone https://github.com/hammadrizvi-dev/SQL-Journey.git
 cd SQL-Journey
 sqlite3 practice.db < 01-basics-and-joins/sqlite/01_schema_and_seed.sql
-sqlite3 -header -column practice.db < 04-interview-sql-50/sqlite/02_solutions.sql
+sqlite3 -header -column practice.db < 04-interview-sql-50/batch3-capstone/02_solutions.sql
 ```
 
 For **MySQL 8+**:

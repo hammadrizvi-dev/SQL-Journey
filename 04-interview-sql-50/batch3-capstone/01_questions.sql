@@ -1,0 +1,18 @@
+-- Module 04 (Batch 3): Interview SQL 50 Capstone — Cross-Schema Case Study & Edge Cases (15 Verified Queries)
+-- Database: 01-basics-and-joins/sqlite/01_schema_and_seed.sql (departments, employees, projects, employee_projects)
+
+-- 1. Managers & Their Direct Report Count + Average Team Salary (Zero-Report Managers included via LEFT JOIN).
+-- 2. Employees Earning Above Company-Wide Median Salary (NTILE / Percentile approach).
+-- 3. Top-2 Most Expensive Projects by Budget-per-Hour Burn Rate (1.0 * budget / total_hours).
+-- 4. Department Salary Spread: Min, Max, Avg, Range (Max - Min), aur High-to-Low Ratio per department.
+-- 5. Cross-Location Project Staffing: Kitne distinct office cities ek hi project par kaam kar rahe hain?
+-- 6. Under-Allocated Employees: Aise employees jinke total logged hours < 100 hain (including 0 hours!).
+-- 7. Single-Project Specialists vs Multi-Project Generalists count aur avg salary comparison.
+-- 8. Running Total of Project Budget Across Status Lifecycle (Planned -> Active -> Completed).
+-- 9. Highest-Paid Employee Outside Engineering (department_name <> 'Engineering').
+-- 10. Department Payroll Share of Entire Company (%) using SUM() OVER ().
+-- 11. Employees Hired in the Same Calendar Year as Their Manager (Self-Join + strftime('%Y', hire_date)).
+-- 12. Project Hours Rank Within Each Employee's Workload (har employee ka primary vs secondary project).
+-- 13. Salary Band Distribution Table: Under 100k, 100k-139k, 140k+ me headcount aur % share.
+-- 14. Active vs Non-Active Project Hours Split per Employee (Conditional Aggregation).
+-- 15. Complete Company Engineering Audit Row: Total Employees, Total Payroll, Total Projects, Total Logged Hours, Avg Salary.

@@ -1,0 +1,18 @@
+-- Module 04 (Batch 2): Interview SQL 50 — SaaS Analytics & Edge-Case Traps (15 Verified Queries)
+-- Database: 02-ctes-and-subqueries/business-analytics/sqlite/01_schema_and_seed.sql (customers, plans, orders)
+
+-- 1. Zero-Order Signups: Aise customers nikalo jinhone signup ke baad ek bhi Completed order nahi diya (NOT EXISTS trap-free).
+-- 2. Monthly Refund & Pending Leakage: Har month ka Completed, Refunded, Pending amount aur net realization % nikalo.
+-- 3. Cohort Retention Pivot Table: Har signup cohort ke Month 0, Month 1, Month 2, Month 3 active users ek hi horizontal row me dikhao (CASE pivot).
+-- 4. Consecutive Active Months: Kaun se customers ne lagatar 2+ mahine Completed orders diye hain (LAG on month_index)?
+-- 5. City-wise Best Customer: Har city me sabse zyada lifetime spend karne wala customer nikalo (DENSE_RANK PARTITION BY city).
+-- 6. Plan Distribution & Revenue Share %: Har plan (Starter, Pro, Team) ka total orders me % aur total revenue me % share nikalo.
+-- 7. First-Order Delay (Days to First Purchase): Har paying customer ko signup_date se pehle Completed order tak kitne din lage?
+-- 8. Rolling 2-Order Average Spend: Har customer ke liye current order aur pichle 1 order ka moving average spend nikalo.
+-- 9. High-Value Repeat Buyers: Aise customers jinka average completed order value >= 2500 hai aur kam se kam 3 completed orders hain.
+-- 10. Channel-wise Refund Rate %: Kis acquisition_channel me sabse zyada refund rate % aa raha hai?
+-- 11. Monthly Net New MRR Expansion: Har customer ke Upgrade deltas ko month-wise sum karke net expansion revenue nikalo.
+-- 12. Peak Month vs Average Month Comparison: Har month ka revenue aur overall monthly average revenue ka difference dikhao.
+-- 13. Second Highest Lifetime Spend per Acquisition Channel (DENSE_RANK = 2).
+-- 14. Inactive Streak Detection: May 2026 ('2026-05-31') se pichle completed order tak har customer ke inactive days nikalo.
+-- 15. Executive Channel Scorecard: Channel ke total signups, active buyers, total revenue, avg LTV aur top city ek saath.
