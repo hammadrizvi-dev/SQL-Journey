@@ -35,7 +35,7 @@ flowchart LR
 
 ```text
 SQL-Journey/
-├── .github/workflows/sql-ci.yml                  # Automated verification for Chapters 01–04 and Modules 01–05
+├── .github/workflows/sql-ci.yml                  # Automated SQL verification (116 queries in Modules 01–05) on every push
 ├── scripts/run_sql.py                            # Zero-setup cross-platform SQLite runner & output formatter
 ├── chapters/
 │   ├── chapter-01-sql-foundations-and-crud/      # Chapter 1 SQL scripts, MySQL reference, outputs & README
