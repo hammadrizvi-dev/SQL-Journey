@@ -2,7 +2,7 @@
 
 # SQL Journey (MySQL and SQLite)
 
-**Structured SQL practice, interview problem solving, and business analytics queries verified automatically with GitHub Actions.**
+**Complete 4-Chapter SQL Curriculum + 116 CI-Verified Interview & Analytics Queries.**
 
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
@@ -12,34 +12,43 @@
 
 ---
 
-## Structure
+## Learning Path (Chapters 01–04)
+
+```mermaid
+flowchart LR
+    C1["Chapter 1: Foundations, DDL, DML, DQL & Filtering"] --> C2["Chapter 2: Constraints, Aggregates & Built-In Functions"]
+    C2 --> C3["Chapter 3: Joins, Set Operations, Subqueries & CTEs"]
+    C3 --> C4["Chapter 4: Window Functions, Indexes, ACID & Tuning"]
+    C4 --> M5["Modules 01–05: 116 Interview & E-Commerce Case Study Queries"]
+```
+
+| Chapter | Focus Areas | Files & Outputs |
+|---|---|---|
+| **[Chapter 01](chapters/chapter-01-sql-foundations-and-crud/README.md)** | RDBMS basics, 5 SQL subsets, Data types, `CREATE`/`ALTER`/`DROP`, 4 `INSERT` forms, `UPDATE`/`DELETE`, `WHERE`, `()` precedence, `LIKE`, `LIMIT`/`OFFSET` | [SQL & Outputs](chapters/chapter-01-sql-foundations-and-crud/) |
+| **[Chapter 02](chapters/chapter-02-constraints-aggregates-and-functions/README.md)** | `PK`/`FK`, `ON UPDATE CASCADE`, `ON DELETE SET NULL`, `COUNT`/`AVG`/`SUM`, `GROUP BY`/`HAVING`, 7-step execution, String/Math/Date/SARGable, `CASE` pivots, `NULLIF` | [SQL & Outputs](chapters/chapter-02-constraints-aggregates-and-functions/) |
+| **[Chapter 03](chapters/chapter-03-joins-sets-subqueries-and-ctes/README.md)** | `1:1`/`1:M`/`M:N`, `INNER`/`LEFT`/`RIGHT`/`FULL OUTER`/`CROSS`, Fan-Out fix, Anti-Join, Self Joins, Non-Equi, `ON` vs `WHERE`, `UNION`/`INTERSECT`/`EXCEPT`, Subqueries, CTEs, `WITH RECURSIVE` | [SQL & Outputs](chapters/chapter-03-joins-sets-subqueries-and-ctes/) |
+| **[Chapter 04](chapters/chapter-04-windows-indexes-transactions-and-tuning/README.md)** | `OVER()`, Ranking ties, `LAG`/`LEAD`, `LAST_VALUE` frame fix, Running totals & moving averages, Views, B-Tree & composite indexes, Triggers, `SAVEPOINT`/`COMMIT`, ACID, `1NF–3NF`, `EXPLAIN`, SARGable tuning | [SQL & Outputs](chapters/chapter-04-windows-indexes-transactions-and-tuning/) |
+
+---
+
+## Repository Structure
 
 ```text
 SQL-Journey/
-├── .github/workflows/sql-ci.yml   # Automated SQL verification (116 queries) on every push
-├── 01-basics-and-joins/
-│   ├── sqlite/                    # 18 queries (01_schema, 02_questions, 03_solutions)
-│   ├── mysql/                     # MySQL 8+ compatible schema and solutions
-│   └── NOTES.md                   # Quick revision notes
-├── 02-ctes-and-subqueries/
-│   ├── sqlite/                    # 10 CTE and Subquery problems on HR/Projects schema
-│   ├── business-analytics/        # 10 Revenue, Cohort and Retention analytics queries + schema
-│   └── NOTES.md                   # Quick revision notes
-├── 03-window-functions/
-│   ├── sqlite/                    # 10 Ranking, NTILE and Partition window function problems
-│   ├── part2-timeseries/          # 10 LAG, LEAD, Running Totals, Moving Averages and Pareto queries
-│   └── NOTES.md                   # Quick revision notes (ROW_NUMBER vs RANK vs DENSE_RANK)
-├── 04-interview-sql-50/
-│   ├── sqlite/                    # Batch 1: 12 Interview patterns (Relational Division, Multi-CTE, Non-Equi Join)
-│   ├── batch2-analytics/          # Batch 2: 15 SaaS Analytics and Interview Traps (Cohort Pivot, Consecutive Months)
-│   └── batch3-capstone/           # Batch 3: 15 Capstone Queries (Median, Burn Rate, Salary Spread, Audit)
-├── 05-ecommerce-case-study/
-│   ├── 01_schema_and_seed.sql     # E-Commerce schema, constraints, indexes, views and ACID transaction demo
-│   ├── 02_questions.sql           # 16 end-to-end E-Commerce business and ops questions
-│   ├── 03_solutions.sql           # 16 verified SQLite solutions (P&L, RFM, Market Basket, Pareto, Cohorts)
-│   └── NOTES.md                   # Revision notes (Constraints, Indexes, Views, Transactions)
-├── SQL_FINAL_RECAP.md             # Master recap across all 5 modules and 8 interview traps
-├── SQL_QUICK_REFERENCE.md         # DDL, DML, constraints, execution order and window cheat sheet
+├── .github/workflows/sql-ci.yml                  # Automated verification for Chapters 01–04 and Modules 01–05
+├── scripts/run_sql.py                            # Zero-setup cross-platform SQLite runner & output formatter
+├── chapters/
+│   ├── chapter-01-sql-foundations-and-crud/      # Chapter 1 SQL scripts, MySQL reference, outputs & README
+│   ├── chapter-02-constraints-aggregates-and-functions/  # Chapter 2 SQL scripts, MySQL reference, outputs & README
+│   ├── chapter-03-joins-sets-subqueries-and-ctes/        # Chapter 3 SQL scripts, MySQL reference, outputs & README
+│   └── chapter-04-windows-indexes-transactions-and-tuning/ # Chapter 4 SQL scripts, MySQL reference, outputs & README
+├── 01-basics-and-joins/                          # Practice Module 01 (SQLite + MySQL, 18 queries)
+├── 02-ctes-and-subqueries/                       # Practice Module 02 (HR + Business Analytics, 20 queries)
+├── 03-window-functions/                          # Practice Module 03 (Ranking + Time-Series, 20 queries)
+├── 04-interview-sql-50/                          # Practice Module 04 (Batches 1–3, 42 queries)
+├── 05-ecommerce-case-study/                      # Practice Module 05 (16 end-to-end E-Commerce queries)
+├── SQL_FINAL_RECAP.md                            # Recap across practice modules and 8 interview traps
+├── SQL_QUICK_REFERENCE.md                        # DDL, DML, constraints, execution order and window cheat sheet
 └── README.md
 ```
 
@@ -89,7 +98,7 @@ erDiagram
     }
 ```
 
-## Roadmap (116 / 116 Verified Queries Complete)
+## Practice Modules (116 Verified Queries)
 
 | Module | Topics | Status |
 |---|---|---|
@@ -102,16 +111,23 @@ erDiagram
 | **04 (Batch 3)** | Capstone Interview Patterns: Median Salary, Burn Rate, Workload Tiers, Audit (15 queries) | Verified |
 | **05** | End-to-End E-Commerce Case Study: P&L, RFM, Market Basket, Views, Indexes, Transactions (16 queries) | Verified |
 
-## Run Locally (Zero Setup with SQLite)
+## Run Locally (Zero Setup)
+
+Run any Chapter script with Python (`sqlite3` built in):
 
 ```bash
 git clone https://github.com/hammadrizvi-dev/SQL-Journey.git
 cd SQL-Journey
+python scripts/run_sql.py practice.db chapters/chapter-01-sql-foundations-and-crud/01_schema_and_ddl.sql
+```
+
+Or run the Practice Modules with SQLite / MySQL:
+
+```bash
 sqlite3 practice.db < 01-basics-and-joins/sqlite/01_schema_and_seed.sql
 sqlite3 -header -column practice.db < 04-interview-sql-50/batch3-capstone/02_solutions.sql
 ```
 
-For **MySQL 8+**:
 ```bash
 mysql -u root -p < 01-basics-and-joins/mysql/01_schema_and_seed.sql
 mysql -u root -p < 01-basics-and-joins/mysql/02_solutions.sql
