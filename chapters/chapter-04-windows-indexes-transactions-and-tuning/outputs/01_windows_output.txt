@@ -1,0 +1,54 @@
+-- 4.1 GROUP BY (collapses to 2 rows) vs Window OVER() (keeps all 4 rows)
+DepartmentID  Department_Average
+------------  ------------------
+10            80000.0           
+20            50000.0           
+
+EmployeeName  DepartmentID  Salary  Department_Average
+------------  ------------  ------  ------------------
+Hammad        10            90000   80000.0           
+Rahul         10            70000   80000.0           
+Priya         20            60000   50000.0           
+Aman          20            40000   50000.0           
+
+-- 4.2 Empty OVER() vs PARTITION BY in one SELECT
+EmployeeName  DepartmentID  Salary  Company_Average  Department_Average  Difference_From_Department
+------------  ------------  ------  ---------------  ------------------  --------------------------
+Hammad        10            90000   65000.0          80000.0             10000.0                   
+Rahul         10            70000   65000.0          80000.0             -10000.0                  
+Priya         20            60000   65000.0          50000.0             10000.0                   
+Aman          20            40000   65000.0          50000.0             -10000.0                  
+
+EmployeeName  Salary  RowNum  RankWithGap  DenseRankNoGap  HalfBucket
+------------  ------  ------  -----------  --------------  ----------
+Hammad        95000   1       1            1               1         
+Rahul         80000   2       2            2               1         
+Sneha         80000   3       2            2               2         
+Priya         65000   4       4            3               2         
+
+-- Top 2 highest-paid salary tiers per department (CTE + DENSE_RANK)
+EmployeeName  DepartmentID  Salary  SalaryRank
+------------  ------------  ------  ----------
+Hammad        10            95000   1         
+Rahul         10            80000   2         
+Sneha         10            80000   2         
+Priya         20            65000   1         
+
+SalesMonth  Revenue  Previous_Month  Next_Month  Month_Difference
+----------  -------  --------------  ----------  ----------------
+January     100      0               140         NULL            
+February    140      100             125         40              
+March       125      140             NULL        -15             
+
+EmployeeName  Salary  Highest_Earner  Default_Frame_Bug  Lowest_Earner_Fixed
+------------  ------  --------------  -----------------  -------------------
+Hammad        95000   Hammad          Hammad             Aman               
+Priya         80000   Hammad          Priya              Aman               
+Aman          50000   Hammad          Aman               Aman               
+
+OrderDate   DailySales  Running_Total  Moving_Average_3_Days
+----------  ----------  -------------  ---------------------
+2026-12-01  100         100            100.0                
+2026-12-02  200         300            150.0                
+2026-12-03  300         600            200.0                
+2026-12-04  400         1000           300.0

@@ -62,7 +62,6 @@ def run_sql_file(conn: sqlite3.Connection, sql_path: Path) -> str:
                 outputs.append(first_comment)
             outputs.append(format_table(headers, rows))
             outputs.append("")
-    conn.commit()
     return "\n".join(outputs).rstrip() + "\n"
 
 
@@ -74,7 +73,7 @@ def main() -> int:
     sql_path = Path(sys.argv[2])
     out_path = Path(sys.argv[3]) if len(sys.argv) > 3 else None
 
-    conn = sqlite3.connect(db_path)
+    conn = sqlite3.connect(db_path, isolation_level=None)
     try:
         result = run_sql_file(conn, sql_path)
     finally:

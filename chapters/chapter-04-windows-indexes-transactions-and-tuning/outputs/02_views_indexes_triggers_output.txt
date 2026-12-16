@@ -1,0 +1,24 @@
+EmployeeID  EmployeeName  DepartmentID
+----------  ------------  ------------
+101         Hammad Rizvi  10          
+103         Rahul Verma   10          
+
+-- Inspect query plan showing index usage
+id  parent  notused  detail                                                                                   
+--  ------  -------  -----------------------------------------------------------------------------------------
+3   0       50       SEARCH Employees_Ledger USING INDEX index_department_salary (DepartmentID=? AND Salary>?)
+
+-- Leftmost prefix skipped (Salary alone falls back to SCAN)
+id  parent  notused  detail               
+--  ------  -------  ---------------------
+2   0       216      SCAN Employees_Ledger
+
+EmployeeID  OldSalary  NewSalary
+----------  ---------  ---------
+103         80000      85000    
+
+AccountID  HolderName  Balance
+---------  ----------  -------
+1          Hammad      15000  
+2          Priya       15000  
+3          Temp        5000

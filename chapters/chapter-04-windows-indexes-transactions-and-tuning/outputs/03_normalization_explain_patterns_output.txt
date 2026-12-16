@@ -1,0 +1,35 @@
+-- Notice 'AI' exists cleanly in Courses_3NF with 0 enrolled students (No Insertion Anomaly!)
+CourseID  CourseName  Enrolled_Count
+--------  ----------  --------------
+C1        SQL         2             
+C2        Python      1             
+C3        AI          0             
+
+-- Non-SARGable: wrapping JoinDate in STRFTIME disables index -> SCAN
+id  parent  notused  detail          
+--  ------  -------  ----------------
+2   0       216      SCAN Orders_Tune
+
+-- SARGable: bare JoinDate uses B-Tree range seek -> SEARCH USING INDEX
+id  parent  notused  detail                                                                           
+--  ------  -------  ---------------------------------------------------------------------------------
+3   0       164      SEARCH Orders_Tune USING INDEX index_orders_join_date (JoinDate>? AND JoinDate<?)
+
+EmployeeID  EmployeeName  WorkEmail    
+----------  ------------  -------------
+101         Hammad        hammad@co.com
+102         Priya         priya@co.com 
+
+UserID  LoginDate   Gap_Days
+------  ----------  --------
+1       2026-12-01  NULL    
+1       2026-12-02  1       
+1       2026-12-05  3       
+2       2026-12-03  NULL    
+2       2026-12-04  1       
+
+-- 4.24 Pattern 3: Department Share Percentage of Total Payroll
+DepartmentID  Department_Payroll  Payroll_Percentage
+------------  ------------------  ------------------
+10            160000              61.54             
+20            100000              38.46
