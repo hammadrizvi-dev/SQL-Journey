@@ -1,0 +1,38 @@
+-- 2.6 COUNT(*), COUNT(col), COUNT(DISTINCT col)
+Total_Rows  Assigned_Staff  Unique_Departments
+----------  --------------  ------------------
+6           5               2                 
+
+-- 2.7 SUM, AVG (ignores NULLs vs COALESCE 0), MIN, MAX, GROUP_CONCAT
+Total_Bonus  Average_Among_Recipients  Average_Across_All_Staff  First_Hire_Date  Top_Salary  All_Staff_Names                                                            
+-----------  ------------------------  ------------------------  ---------------  ----------  ---------------------------------------------------------------------------
+21000        7000.0                    3500.0                    2023-04-10       95000       Hammad Rizvi, Priya Sharma, Rahul Verma, Aman Khan, Sneha Patel, Neha Gupta
+
+-- 2.8 Single-Column GROUP BY (Note NULL forms its own bucket)
+Department_Bucket  Staff_Count  Total_Pay
+-----------------  -----------  ---------
+Engineering        3            265000   
+HR                 2            135000   
+Unassigned         1            50000    
+
+-- 2.9 Multi-Column GROUP BY + Grand Total Summary (ROLLUP equivalent)
+City_Bucket  Department_Bucket  Staff_Count  Payroll
+-----------  -----------------  -----------  -------
+Delhi        Engineering        2            185000 
+Delhi        None               1            50000  
+Mumbai       HR                 1            65000  
+Pune         Engineering        1            80000  
+Unknown      HR                 1            70000  
+
+-- Rollup-style summary (Department totals + ALL DEPARTMENTS grand total)
+Department_Label  Total_Pay
+----------------  ---------
+Unassigned        50000    
+Engineering       265000   
+HR                135000   
+ALL DEPARTMENTS   450000   
+
+-- 2.10 & 2.11 Valid GROUP BY + HAVING vs WHERE
+Department   Staff_Count  Average_Salary
+-----------  -----------  --------------
+Engineering  3            88333.33

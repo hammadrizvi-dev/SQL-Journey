@@ -1,0 +1,22 @@
+EmployeeID  EmployeeName  WorkEmail           Age  City  
+----------  ------------  ------------------  ---  ------
+1           Hammad Rizvi  hammad@company.com  22   Delhi 
+2           Priya Sharma  priya@company.com   24   Mumbai
+
+EmployeeID  EmployeeName  DepartmentID
+----------  ------------  ------------
+101         Hammad Rizvi  100         
+102         Priya Sharma  20          
+103         Rahul Verma   30          
+
+EmployeeID  EmployeeName  DepartmentID
+----------  ------------  ------------
+101         Hammad Rizvi  100         
+102         Priya Sharma  20          
+103         Rahul Verma   NULL        
+
+EmployeeID  ProjectID  WeeklyHours
+----------  ---------  -----------
+101         1          25         
+101         2          15         
+102         1          30

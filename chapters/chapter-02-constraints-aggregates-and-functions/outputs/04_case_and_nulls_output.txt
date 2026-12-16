@@ -1,0 +1,30 @@
+-- Chapter 2: Conditional Logic (CASE WHEN, Pivot Aggregation) & NULL Handling
+EmployeeName  Salary  Pay_Tier  
+------------  ------  ----------
+Hammad Rizvi  95000   High Band 
+Priya Sharma  65000   Mid Band  
+Rahul Verma   80000   Mid Band  
+Aman Khan     50000   Entry Band
+Sneha Patel   90000   High Band 
+Neha Gupta    70000   Mid Band  
+
+-- Simple CASE syntax
+EmployeeName  Department   Team_Label
+------------  -----------  ----------
+Hammad Rizvi  Engineering  Tech Team 
+Priya Sharma  HR           People Ops
+Rahul Verma   Engineering  Tech Team 
+Aman Khan     NULL         Unassigned
+Sneha Patel   Engineering  Tech Team 
+Neha Gupta    HR           People Ops
+
+-- 2.21 Single-Pass Pivot Aggregation (Zero extra joins needed)
+Total_Staff  Engineering_Count  HR_Count  Engineering_Payroll
+-----------  -----------------  --------  -------------------
+6            3                  2         265000             
+
+EmployeeName  Best_Contact  Safe_Bonus  Clean_City
+------------  ------------  ----------  ----------
+Hammad        9999000011    10000       Delhi     
+Priya         8888111122    0           NULL      
+Aman          aman@co.com   0           Pune

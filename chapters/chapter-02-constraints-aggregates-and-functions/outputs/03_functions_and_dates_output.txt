@@ -1,0 +1,29 @@
+-- Chapter 2: String, Numeric, Date Functions & SARGable Date Filters
+Upper_Case  Lower_Case  Trimmed_Text  Char_Count_Rupee  Byte_Count_UTF8_Rupee
+----------  ----------  ------------  ----------------  ---------------------
+HAMMAD      sql master  SQL           1                 3                    
+
+Safe_Label            Email_Username  Email_Domain  Padded_ID  Clean_Department
+--------------------  --------------  ------------  ---------  ----------------
+Hammad Rizvi - Delhi  hammad          company.com   00101      Tech Department 
+Priya Sharma          priya           techcorp.in   00102      Tech Department 
+
+-- 2.15 & 2.16 Numeric Functions, Rounding & Safe Division
+Round_Two_Decimals  Nearest_Hundred_Approx  Ceil_Negative  Floor_Negative  Target_Gap  Is_Odd_ID  Two_Cubed  Square_Root_25
+------------------  ----------------------  -------------  --------------  ----------  ---------  ---------  --------------
+85.68               1300                    -4.0           -5.0            25000       1          8.0        5.0           
+
+Region  TotalSales  OrderCount  Safe_Average_Order
+------  ----------  ----------  ------------------
+North   5000        10          500.0             
+East    1200        0           NULL              
+
+-- 2.17 & 2.18 Date Extraction, Differences & Intervals
+Today_Date  Now_Time  Hire_Year  Days_Until_Christmas  Plus_30_Days  Six_Months_Ago  Leap_Feb_Last_Day
+----------  --------  ---------  --------------------  ------------  --------------  -----------------
+2026-12-16  14:04:02  2026       9                     2027-01-15    2026-06-16      2024-02-29       
+
+OrderID  OrderDate   Amount
+-------  ----------  ------
+2        2025-01-01  900   
+3        2025-07-15  1200
