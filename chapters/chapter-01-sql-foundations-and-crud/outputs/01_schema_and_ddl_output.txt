@@ -1,0 +1,28 @@
+DemoID  Label          
+------  ---------------
+1       DDL + DML + DQL
+
+-- 1.4 NULL vs 0 vs Empty String check
+Null_Is_Missing  Zero_Is_Not_Null  Empty_String_Is_Not_Null  Safe_Addition  Null_Propagates
+---------------  ----------------  ------------------------  -------------  ---------------
+1                0                 0                         5              NULL           
+
+Expected_Decimal  Float_Sum_Expanded      Float_Equals_0_Point_3
+----------------  ----------------------  ----------------------
+0.30              0.30000000000000000000  0                     
+
+Backup_Row_Count
+----------------
+4               
+
+-- Inspect final table columns (degree = 8)
+cid  name          type            notnull  dflt_value  pk
+---  ------------  --------------  -------  ----------  --
+0    EmployeeID    INT             0        NULL        1 
+1    EmployeeName  VARCHAR(60)     0        NULL        0 
+2    DepartmentID  INT             0        NULL        0 
+3    ManagerID     INT             0        NULL        0 
+4    City          VARCHAR(30)     0        NULL        0 
+5    Salary        DECIMAL(10, 2)  0        NULL        0 
+6    Bonus         DECIMAL(8, 2)   0        NULL        0 
+7    JoinDate      DATE            0        NULL        0

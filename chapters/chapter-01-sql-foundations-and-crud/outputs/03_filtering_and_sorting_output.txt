@@ -1,0 +1,77 @@
+-- Chapter 1: Filtering (WHERE, Precedence, IN, BETWEEN, LIKE, IS NULL) & Sorting/Pagination
+EmployeeName  Salary  DepartmentID
+------------  ------  ------------
+Hammad Rizvi  104500  10          
+Rahul Verma   80000   10          
+
+-- Compare standard '=' vs NULL-safe 'IS' when checking Bonus
+EmployeeName  Bonus
+------------  -----
+Hammad Rizvi  NULL 
+Priya Sharma  NULL 
+Aman Khan     NULL 
+
+-- 1.16 Operator Precedence: Why Brackets Matter
+EmployeeName  DepartmentID  City 
+------------  ------------  -----
+Hammad Rizvi  10            Noida
+Aman Khan     NULL          Delhi
+
+-- Correct with brackets: Dept 10 AND (Noida OR Delhi)
+EmployeeName  DepartmentID  City 
+------------  ------------  -----
+Hammad Rizvi  10            Noida
+
+-- 1.17 Special Filters I: IN, NOT IN (NULL Trap), and BETWEEN
+EmployeeName  City    Salary
+------------  ------  ------
+Priya Sharma  Mumbai  65000 
+Rahul Verma   Pune    80000 
+Aman Khan     Delhi   50000 
+
+-- NOT IN returns 0 rows if the list or subquery contains NULL
+EmployeeName
+------------
+(0 rows)
+
+-- Safe alternative: filter out NULL first
+EmployeeName  DepartmentID
+------------  ------------
+Priya Sharma  20          
+
+-- 1.18 Special Filters II: LIKE Wildcards & ESCAPE
+EmployeeName
+------------
+Hammad Rizvi
+
+EmployeeName
+------------
+Hammad Rizvi
+Rahul Verma 
+
+Sample_Name
+-----------
+Aman       
+
+Literal_Percent_Prefix_Check  Literal_Percent_Full_Match
+----------------------------  --------------------------
+0                             1                         
+
+-- 1.19 Multi-Column Sorting, Pagination, and 2nd Highest Distinct Salary
+EmployeeID  EmployeeName  DepartmentID  Salary
+----------  ------------  ------------  ------
+104         Aman Khan     NULL          50000 
+101         Hammad Rizvi  10            104500
+103         Rahul Verma   10            80000 
+102         Priya Sharma  20            65000 
+
+-- Page 2 (Skip first 2 rows, take next 2 rows)
+EmployeeID  EmployeeName  DepartmentID  Salary
+----------  ------------  ------------  ------
+103         Rahul Verma   10            80000 
+102         Priya Sharma  20            65000 
+
+-- 2nd Highest Distinct Salary
+Salary
+------
+80000

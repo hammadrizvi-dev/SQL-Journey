@@ -1,0 +1,52 @@
+EmployeeID  EmployeeName  Salary
+----------  ------------  ------
+101         Hammad Rizvi  95000 
+103         Rahul Verma   80000 
+
+-- 1.11 DML Part II: Safe UPDATE and DELETE workflow
+EmployeeID  EmployeeName  City   Salary
+----------  ------------  -----  ------
+101         Hammad Rizvi  Delhi  95000 
+
+EmployeeID  EmployeeName  City   Salary
+----------  ------------  -----  ------
+101         Hammad Rizvi  Noida  104500
+
+Rows_After_Delete
+-----------------
+4                
+
+-- 1.13 DQL Part I: Column Projection & DISTINCT
+EmployeeName  DepartmentID  City  
+------------  ------------  ------
+Hammad Rizvi  10            Noida 
+Priya Sharma  20            Mumbai
+Rahul Verma   10            Pune  
+Aman Khan     NULL          Delhi 
+
+City  
+------
+Delhi 
+Mumbai
+Noida 
+Pune  
+
+DepartmentID  City  
+------------  ------
+NULL          Delhi 
+10            Noida 
+10            Pune  
+20            Mumbai
+
+-- 1.14 DQL Part II: Expressions, Aliases & NULL Arithmetic
+Employee_Name  Monthly_Pay  Annual Salary  Raw_Total_With_Null  Safe_Total_Compensation
+-------------  -----------  -------------  -------------------  -----------------------
+Hammad Rizvi   104500       1254000        NULL                 104500                 
+Priya Sharma   65000        780000         NULL                 65000                  
+Rahul Verma    80000        960000         85000                85000                  
+Aman Khan      50000        600000         NULL                 50000                  
+
+-- Tableless expression evaluation
+Calculated_Result  Today_Date
+-----------------  ----------
+1500               2026-12-16
