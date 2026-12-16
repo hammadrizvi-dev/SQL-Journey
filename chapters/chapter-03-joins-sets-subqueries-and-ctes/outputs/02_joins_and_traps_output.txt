@@ -1,0 +1,126 @@
+-- Chapter 3: All 6 Join Types, Fan-Out Fix, Anti-Join, USING, SELF JOIN, Non-Equi & ON vs WHERE Trap
+EmployeeID  EmployeeName  DepartmentName  Location
+----------  ------------  --------------  --------
+101         Hammad        IT              Delhi   
+102         Priya         HR              Mumbai  
+103         Rahul         IT              Delhi   
+
+-- 3.5 LEFT JOIN: Keeps all 4 Employees; Aman gets 'Unassigned' via COALESCE
+EmployeeID  EmployeeName  DepartmentStatus
+----------  ------------  ----------------
+101         Hammad        IT              
+102         Priya         HR              
+103         Rahul         IT              
+104         Aman          Unassigned      
+
+-- 3.6 RIGHT JOIN: Keeps all Departments (Marketing gets 'No Employee Yet')
+EmployeeStatus   DepartmentName
+---------------  --------------
+Hammad           IT            
+Rahul            IT            
+Priya            HR            
+No Employee Yet  Marketing     
+
+-- 3.6 FULL OUTER JOIN (Native SQLite 3.39+ / Postgres)
+EmployeeName  DepartmentName
+------------  --------------
+NULL          Marketing     
+Hammad        IT            
+Priya         HR            
+Rahul         IT            
+Aman          NULL          
+
+-- 3.6 Portable FULL OUTER Emulation using LEFT JOIN UNION RIGHT JOIN (for MySQL)
+EmployeeID  EmployeeName  DepartmentName
+----------  ------------  --------------
+NULL        NULL          Marketing     
+101         Hammad        IT            
+102         Priya         HR            
+103         Rahul         IT            
+104         Aman          NULL          
+
+-- 3.7 CROSS JOIN (4 Employees x 3 Departments = 12 rows)
+EmployeeName  DepartmentName
+------------  --------------
+Hammad        IT            
+Hammad        HR            
+Hammad        Marketing     
+Priya         IT            
+Priya         HR            
+Priya         Marketing     
+Rahul         IT            
+Rahul         HR            
+Rahul         Marketing     
+Aman          IT            
+Aman          HR            
+Aman          Marketing     
+
+-- 3.7 Fan-Out Join Bug vs CTE Fix
+Inflated_Budget_Bug
+-------------------
+1000000            
+
+-- Fix: Aggregate N-side first in a CTE, then join 1:1
+DepartmentID  DepartmentName  Budget  StaffCount
+------------  --------------  ------  ----------
+10            IT              500000  2         
+20            HR              300000  1         
+30            Marketing       250000  0         
+
+-- 3.8 Anti-Join: Empty Departments with 0 Employees (Marketing)
+DepartmentID  DepartmentName  Location
+------------  --------------  --------
+30            Marketing       Pune    
+
+-- 3.9 USING shortcut (clean single DepartmentID column)
+DepartmentID  EmployeeName  DepartmentName
+------------  ------------  --------------
+10            Hammad        IT            
+20            Priya         HR            
+10            Rahul         IT            
+
+-- 3.10 SELF JOIN I: Employee -> Manager hierarchy (LEFT JOIN keeps top boss Hammad)
+EmployeeName  ManagerName
+------------  -----------
+Hammad        Top Head   
+Priya         Hammad     
+Rahul         Hammad     
+Aman          Priya      
+
+-- 3.11 SELF JOIN II: Employees earning more than their manager + unique teammate pairs (<)
+EmployeeName  EmployeeSalary  ManagerName  ManagerSalary
+------------  --------------  -----------  -------------
+(0 rows)
+
+FirstTeammate  SecondTeammate  DepartmentID
+-------------  --------------  ------------
+Hammad         Rahul           10          
+
+-- 3.12 Multi-Table 3-Way LEFT JOIN Chain + Non-Equi Range Join
+EmployeeName  DepartmentName  ProjectName    
+------------  --------------  ---------------
+Hammad        IT              Cloud Migration
+Priya         HR              HR Portal      
+Rahul         IT              Cloud Migration
+Aman          NULL            NULL           
+
+EmployeeName  Salary  Grade
+------------  ------  -----
+Hammad        95000   L3   
+Priya         65000   L2   
+Rahul         80000   L2   
+Aman          50000   L1   
+
+-- 3.13 Critical Trap: Filter in WHERE vs Filter in ON inside a LEFT JOIN
+EmployeeName  DepartmentName
+------------  --------------
+Hammad        IT            
+Rahul         IT            
+
+-- ON condition keeps all 4 Employees and shows NULL for non-Delhi matches
+EmployeeName  DepartmentName
+------------  --------------
+Hammad        IT            
+Priya         NULL          
+Rahul         IT            
+Aman          NULL

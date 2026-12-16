@@ -1,0 +1,79 @@
+-- Chapter 3: Set Operations, Subqueries (Scalar, Derived, Correlated, EXISTS), CTEs & Recursive Trees
+PersonName  RoleType    Compensation
+----------  ----------  ------------
+Aman        Full-Time   50000       
+Hammad      Full-Time   95000       
+Meera Nair  Contractor  70000       
+Priya       Full-Time   65000       
+Rahul       Full-Time   80000       
+Zaid Khan   Contractor  55000       
+
+-- 3.16 INTERSECT (Departments with both Employees and Projects: 10, 20)
+DepartmentID
+------------
+10          
+20          
+
+-- 3.16 EXCEPT (Departments with Projects but NO Employees: 30)
+DepartmentID
+------------
+30          
+
+-- Portable Join Equivalent for EXCEPT
+DepartmentID
+------------
+30          
+
+-- 3.17 Scalar Subquery (Employees earning above company average 72,500)
+EmployeeName  Salary
+------------  ------
+Hammad        95000 
+Rahul         80000 
+
+-- 3.18 Multi-Row IN & > MIN / > MAX equivalents (ANY / ALL shown in mysql_reference.sql)
+EmployeeName
+------------
+Hammad      
+Rahul       
+
+-- Equivalent of > ANY (Dept 10 salaries): greater than MIN(Dept 10 salary)
+EmployeeName  Salary
+------------  ------
+Hammad        95000 
+
+-- 3.19 Derived Table (Subquery inside FROM with mandatory alias)
+DepartmentID  DepartmentAverage
+------------  -----------------
+10            87500.0          
+
+-- 3.20 Correlated Subquery (Employees earning above their OWN department average)
+EmployeeName  DepartmentID  Salary
+------------  ------------  ------
+Hammad        10            95000 
+
+-- 3.21 NOT EXISTS (NULL-safe short-circuit semi-join: Empty Departments)
+DepartmentID  DepartmentName
+------------  --------------
+30            Marketing     
+
+-- 3.22 Chained CTEs (Departments exceeding overall company average)
+DepartmentName  DepartmentAverage
+--------------  -----------------
+IT              87500.0          
+
+-- 3.24 Recursive CTE: Generate number sequence 1 to 5
+CurrentNumber
+-------------
+1            
+2            
+3            
+4            
+5            
+
+-- 3.25 Recursive CTE: Org-Chart Hierarchy Tree
+EmployeeID  EmployeeName  ManagerID  HierarchyLevel
+----------  ------------  ---------  --------------
+101         Hammad        NULL       1             
+102         Priya         101        2             
+103         Rahul         101        2             
+104         Aman          102        3

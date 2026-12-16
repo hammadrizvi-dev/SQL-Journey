@@ -1,0 +1,24 @@
+EmployeeID  EmployeeName  DepartmentID  ManagerID  Salary
+----------  ------------  ------------  ---------  ------
+101         Hammad        10            NULL       95000 
+102         Priya         20            101        65000 
+103         Rahul         10            101        80000 
+104         Aman          NULL          102        50000 
+
+DepartmentID  DepartmentName  Location  Budget
+------------  --------------  --------  ------
+10            IT              Delhi     500000
+20            HR              Mumbai    300000
+30            Marketing       Pune      250000
+
+ProjectID  ProjectName      DepartmentID
+---------  ---------------  ------------
+P1         Cloud Migration  10          
+P2         HR Portal        20          
+P3         Brand Audit      30          
+
+Grade  MinimumSalary  MaximumSalary
+-----  -------------  -------------
+L1     0              60000        
+L2     60001          85000        
+L3     85001          150000
