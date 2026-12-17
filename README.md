@@ -100,6 +100,13 @@ python scripts/run_sql.py practice.db chapters/chapter-01-sql-foundations-and-cr
 
 Quick reference sheets: [SQL_QUICK_REFERENCE.md](SQL_QUICK_REFERENCE.md) · [SQL_FINAL_RECAP.md](SQL_FINAL_RECAP.md)
 
+## Visual PDF Handbooks (`docs/`)
+
+| Document | Scope | File |
+|---|---|---|
+| **5-Page Core Cheat Sheet** | 4 pages of 80% daily & interview SQL + 1 page lookup radar | [SQL_Core_80_Percent_CheatSheet_5_Pages.pdf](docs/SQL_Core_80_Percent_CheatSheet_5_Pages.pdf) |
+| **100-Page Visual Handbook** | Full visual curriculum with SVG flowcharts, diagrams & 54 practice problems | [SQL_Master_Handbook_100_Pages.pdf](docs/SQL_Master_Handbook_100_Pages.pdf) |
+
 ---
 
 Maintained by [Hammad Rizvi](https://github.com/hammadrizvi-dev) · [Portfolio](https://hammadrizvi.tech/) · [MIT License](LICENSE)
